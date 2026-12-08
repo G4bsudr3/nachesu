@@ -3499,6 +3499,7 @@ export type Database = {
         Returns: undefined
       }
       can_submit_public_fbi: { Args: { _email: string }; Returns: boolean }
+      can_view_hub_content: { Args: { _owner_id: string }; Returns: boolean }
       check_rate_limit: {
         Args: { _key: string; _limit: number; _window_seconds: number }
         Returns: boolean
