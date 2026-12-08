@@ -1,4 +1,5 @@
-import { lazy, Suspense, useEffect } from "react";
+import { Suspense, useEffect } from "react";
+import { lazyWithReload } from "@/lib/lazyWithReload";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ChevronRight, Link2 } from "lucide-react";
@@ -6,22 +7,22 @@ import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
 
 // Cada aba é code-split: só o bundle da aba ativa é baixado.
-const AdminPending = lazy(() => import("@/features/admin/AdminPending").then((m) => ({ default: m.AdminPending })));
-const AdminMateriais = lazy(() => import("@/features/admin/AdminMateriais").then((m) => ({ default: m.AdminMateriais })));
-const AdminEletivaSettings = lazy(() => import("@/features/admin/AdminEletivaSettings").then((m) => ({ default: m.AdminEletivaSettings })));
-const AdminEletivas = lazy(() => import("@/features/admin/AdminEletivas").then((m) => ({ default: m.AdminEletivas })));
-const AdminConvites = lazy(() => import("@/features/admin/AdminConvites").then((m) => ({ default: m.AdminConvites })));
-const AdminEletivaReview = lazy(() => import("@/features/admin/AdminEletivaReview").then((m) => ({ default: m.AdminEletivaReview })));
-const AdminTrilha = lazy(() => import("@/features/admin/AdminTrilha").then((m) => ({ default: m.AdminTrilha })));
-const AdminTutorCommand = lazy(() => import("@/features/admin/AdminTutorCommand").then((m) => ({ default: m.AdminTutorCommand })));
-const AdminFeedbackInbox = lazy(() => import("@/features/admin/AdminFeedbackInbox").then((m) => ({ default: m.AdminFeedbackInbox })));
-const AdminNudgeTemplates = lazy(() => import("@/features/admin/AdminNudgeTemplates").then((m) => ({ default: m.AdminNudgeTemplates })));
-const AdminRubrics = lazy(() => import("@/features/admin/AdminRubrics").then((m) => ({ default: m.AdminRubrics })));
-const AdminCopyAudit = lazy(() => import("@/features/admin/AdminCopyAudit").then((m) => ({ default: m.AdminCopyAudit })));
-const AdminAutosaveAudit = lazy(() => import("@/features/admin/AdminAutosaveAudit").then((m) => ({ default: m.AdminAutosaveAudit })));
-const AdminUsers = lazy(() => import("./AdminUsers"));
-const AdminPublicacao = lazy(() => import("@/features/admin/AdminPublicacao").then((m) => ({ default: m.AdminPublicacao })));
-const AdminAuditoria = lazy(() => import("@/features/admin/AdminAuditoria").then((m) => ({ default: m.AdminAuditoria })));
+const AdminPending = lazyWithReload(() => import("@/features/admin/AdminPending").then((m) => ({ default: m.AdminPending })));
+const AdminMateriais = lazyWithReload(() => import("@/features/admin/AdminMateriais").then((m) => ({ default: m.AdminMateriais })));
+const AdminEletivaSettings = lazyWithReload(() => import("@/features/admin/AdminEletivaSettings").then((m) => ({ default: m.AdminEletivaSettings })));
+const AdminEletivas = lazyWithReload(() => import("@/features/admin/AdminEletivas").then((m) => ({ default: m.AdminEletivas })));
+const AdminConvites = lazyWithReload(() => import("@/features/admin/AdminConvites").then((m) => ({ default: m.AdminConvites })));
+const AdminEletivaReview = lazyWithReload(() => import("@/features/admin/AdminEletivaReview").then((m) => ({ default: m.AdminEletivaReview })));
+const AdminTrilha = lazyWithReload(() => import("@/features/admin/AdminTrilha").then((m) => ({ default: m.AdminTrilha })));
+const AdminTutorCommand = lazyWithReload(() => import("@/features/admin/AdminTutorCommand").then((m) => ({ default: m.AdminTutorCommand })));
+const AdminFeedbackInbox = lazyWithReload(() => import("@/features/admin/AdminFeedbackInbox").then((m) => ({ default: m.AdminFeedbackInbox })));
+const AdminNudgeTemplates = lazyWithReload(() => import("@/features/admin/AdminNudgeTemplates").then((m) => ({ default: m.AdminNudgeTemplates })));
+const AdminRubrics = lazyWithReload(() => import("@/features/admin/AdminRubrics").then((m) => ({ default: m.AdminRubrics })));
+const AdminCopyAudit = lazyWithReload(() => import("@/features/admin/AdminCopyAudit").then((m) => ({ default: m.AdminCopyAudit })));
+const AdminAutosaveAudit = lazyWithReload(() => import("@/features/admin/AdminAutosaveAudit").then((m) => ({ default: m.AdminAutosaveAudit })));
+const AdminUsers = lazyWithReload(() => import("./AdminUsers"));
+const AdminPublicacao = lazyWithReload(() => import("@/features/admin/AdminPublicacao").then((m) => ({ default: m.AdminPublicacao })));
+const AdminAuditoria = lazyWithReload(() => import("@/features/admin/AdminAuditoria").then((m) => ({ default: m.AdminAuditoria })));
 
 const VALID_TABS = ["publicacao", "auditoria", "eletivas", "convites", "review", "eletiva", "trilha", "tutor", "respostas", "feedback", "autosave", "copy-audit", "materiais", "pending", "usuarios", "nudges", "rubricas"] as const;
 type AdminTab = (typeof VALID_TABS)[number];

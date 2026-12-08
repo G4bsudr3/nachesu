@@ -174,7 +174,9 @@ export function PillInstrumentoColeta({
     return <p className="font-body text-xs text-perestroika-preto/60">carregando seu plano do módulo 16…</p>;
   }
 
-  if (!metodoFromPlano && !initial?.metodo) {
+  // sem definição válida de método (não escolheu no módulo 16 ou veio um método
+  // desconhecido): mostra o aviso em vez de quebrar a página.
+  if (!def) {
     return (
       <div
         className="rounded-2xl p-4 flex items-start gap-2"
@@ -210,9 +212,9 @@ export function PillInstrumentoColeta({
       )}
 
       <section className="space-y-3">
-        <SectionHeader n={1} title={def!.titulo.toUpperCase()} hint="preenche o que o método pede. tudo específico." />
+        <SectionHeader n={1} title={def.titulo.toUpperCase()} hint="preenche o que o método pede. tudo específico." />
         <div className="grid gap-3">
-          {def!.campos.map((c) => (
+          {def.campos.map((c) => (
             <Field
               key={c.id}
               label={c.label}

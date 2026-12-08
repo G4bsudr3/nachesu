@@ -37,12 +37,12 @@ export default function DossieAluno() {
   const { data, isLoading, error } = useQuery({
     queryKey: ["public-dossie", userId],
     enabled: !!userId,
-    queryFn: async (): Promise<Dossie> => {
+    queryFn: async (): Promise<Dossie | null> => {
       // rpc não é tipada até a migration rodar; cast intencional.
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const { data, error } = await (supabase.rpc as any)("get_public_dossier", { p_user_id: userId! });
       if (error) throw error;
-      return data as Dossie;
+      return (data ?? null) as Dossie | null;
     },
   });
 
@@ -57,6 +57,20 @@ export default function DossieAluno() {
     return (
       <div className="min-h-dvh flex items-center justify-center bg-perestroika-bege">
         <Loader2 className="h-8 w-8 animate-spin text-perestroika-preto/50" aria-hidden />
+      </div>
+    );
+  }
+
+  if (!error && !data) {
+    return (
+      <div className="min-h-dvh flex items-center justify-center bg-perestroika-bege p-6">
+        <div className="max-w-md text-center space-y-3">
+          <h1 className="font-display uppercase text-3xl text-perestroika-preto">esse dossiê é privado</h1>
+          <p className="font-body text-sm text-perestroika-preto/70">
+            só quem fez o dossiê pode decidir abrir ele pra outras pessoas.
+          </p>
+          <Link to="/" className="inline-block font-body text-sm underline text-perestroika-preto">← voltar pra home</Link>
+        </div>
       </div>
     );
   }

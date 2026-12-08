@@ -3648,6 +3648,10 @@ export type Database = {
         }[]
       }
       get_public_dossier: { Args: { p_user_id: string }; Returns: Json }
+      get_public_dossier_unchecked: {
+        Args: { p_user_id: string }
+        Returns: Json
+      }
       get_turma_socials: {
         Args: Record<PropertyKey, never>
         Returns: {

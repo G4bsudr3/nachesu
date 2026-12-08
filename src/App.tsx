@@ -1,4 +1,5 @@
-import { lazy, Suspense, useLayoutEffect } from "react";
+import { Suspense, useLayoutEffect } from "react";
+import { lazyWithReload } from "@/lib/lazyWithReload";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 
@@ -20,57 +21,57 @@ import NotFound from "./pages/NotFound.tsx";
 import { RootErrorBoundary } from "@/components/system/RootErrorBoundary";
 
 // rotas-aluno tb lazy: cada uma vira chunk separado, reduz bundle inicial
-const Auth = lazy(() => import("./pages/Auth.tsx"));
-const AppDashboard = lazy(() => import("./pages/AppDashboard.tsx"));
-const Pending = lazy(() => import("./pages/Pending.tsx"));
+const Auth = lazyWithReload(() => import("./pages/Auth.tsx"));
+const AppDashboard = lazyWithReload(() => import("./pages/AppDashboard.tsx"));
+const Pending = lazyWithReload(() => import("./pages/Pending.tsx"));
 
 // rotas secundárias: lazy (cada página vira chunk separado)
-const AccountSettings = lazy(() => import("./pages/AccountSettings.tsx"));
-const AdminFbi = lazy(() => import("./pages/AdminFbi.tsx"));
-const AdminHome = lazy(() => import("./pages/AdminHome.tsx"));
-const AdminLayout = lazy(() =>
+const AccountSettings = lazyWithReload(() => import("./pages/AccountSettings.tsx"));
+const AdminFbi = lazyWithReload(() => import("./pages/AdminFbi.tsx"));
+const AdminHome = lazyWithReload(() => import("./pages/AdminHome.tsx"));
+const AdminLayout = lazyWithReload(() =>
   import("./components/admin/layout/AdminLayout").then((m) => ({ default: m.AdminLayout })),
 );
-const AdminAula = lazy(() => import("./pages/AdminAula.tsx"));
-const DossieAluno = lazy(() => import("./pages/DossieAluno.tsx"));
-const ResetPassword = lazy(() => import("./pages/ResetPassword.tsx"));
-const AuthConfirmar = lazy(() => import("./pages/AuthConfirmar.tsx"));
-const HubIndex = lazy(() => import("./pages/HubIndex.tsx"));
-const HubMateriais = lazy(() => import("./pages/HubMateriais.tsx"));
+const AdminAula = lazyWithReload(() => import("./pages/AdminAula.tsx"));
+const DossieAluno = lazyWithReload(() => import("./pages/DossieAluno.tsx"));
+const ResetPassword = lazyWithReload(() => import("./pages/ResetPassword.tsx"));
+const AuthConfirmar = lazyWithReload(() => import("./pages/AuthConfirmar.tsx"));
+const HubIndex = lazyWithReload(() => import("./pages/HubIndex.tsx"));
+const HubMateriais = lazyWithReload(() => import("./pages/HubMateriais.tsx"));
 
 
 
-const TutorPage = lazy(() => import("./pages/TutorPage.tsx"));
-const Modulo = lazy(() => import("./pages/Modulo.tsx"));
-const Trilhas = lazy(() => import("./pages/Trilhas.tsx"));
-const Glossario = lazy(() => import("./pages/Glossario.tsx"));
-const MinhasEletivas = lazy(() => import("./pages/MinhasEletivas.tsx"));
-const Eletivas = lazy(() => import("./pages/Eletivas.tsx"));
-const EletivaHome = lazy(() => import("./pages/EletivaHome.tsx"));
-const CertificadoEletiva = lazy(() => import("./pages/CertificadoEletiva.tsx"));
-const Notificacoes = lazy(() => import("./pages/Notificacoes.tsx"));
-const AdminRisco = lazy(() => import("./pages/AdminRisco.tsx"));
-const AdminFluxo = lazy(() => import("./pages/AdminFluxo.tsx"));
-const AdminNotificacoes = lazy(() => import("./pages/AdminNotificacoes.tsx"));
-const AdminTurma = lazy(() => import("./pages/AdminTurma.tsx"));
-const AdminStudentProfile = lazy(() => import("./pages/AdminStudentProfile.tsx"));
-const Marco = lazy(() => import("./pages/Marco.tsx"));
-const Comecar = lazy(() => import("./pages/Comecar.tsx"));
-const PoliticaPrivacidade = lazy(() => import("./pages/PoliticaPrivacidade.tsx"));
-const TermosDeUso = lazy(() => import("./pages/TermosDeUso.tsx"));
-const Acompanhamento = lazy(() => import("./pages/Acompanhamento.tsx"));
-const OAuthConsent = lazy(() => import("./pages/OAuthConsent.tsx"));
-const AdminEletivaModulos = lazy(() => import("./pages/AdminEletivaModulos.tsx"));
-const AdminModuloDetalhe = lazy(() => import("./pages/AdminModuloDetalhe.tsx"));
-const AdminAvaliacaoModulos = lazy(() => import("./pages/AdminAvaliacaoModulos.tsx"));
-const AdminEntregas = lazy(() => import("./pages/AdminEntregas.tsx"));
-const AdminProjetos = lazy(() => import("./pages/AdminProjetos.tsx"));
-const AdminTurmas = lazy(() => import("./pages/AdminTurmas.tsx"));
-const AdminCertificados = lazy(() => import("./pages/AdminCertificados.tsx"));
-const AdminTurmaRelatorio = lazy(() => import("./pages/AdminTurmaRelatorio.tsx"));
-const AdminRespostas = lazy(() => import("./pages/AdminRespostas.tsx"));
-const AdminVideos = lazy(() => import("./pages/AdminVideos.tsx"));
-const AdminPulso = lazy(() => import("./pages/AdminPulso.tsx"));
+const TutorPage = lazyWithReload(() => import("./pages/TutorPage.tsx"));
+const Modulo = lazyWithReload(() => import("./pages/Modulo.tsx"));
+const Trilhas = lazyWithReload(() => import("./pages/Trilhas.tsx"));
+const Glossario = lazyWithReload(() => import("./pages/Glossario.tsx"));
+const MinhasEletivas = lazyWithReload(() => import("./pages/MinhasEletivas.tsx"));
+const Eletivas = lazyWithReload(() => import("./pages/Eletivas.tsx"));
+const EletivaHome = lazyWithReload(() => import("./pages/EletivaHome.tsx"));
+const CertificadoEletiva = lazyWithReload(() => import("./pages/CertificadoEletiva.tsx"));
+const Notificacoes = lazyWithReload(() => import("./pages/Notificacoes.tsx"));
+const AdminRisco = lazyWithReload(() => import("./pages/AdminRisco.tsx"));
+const AdminFluxo = lazyWithReload(() => import("./pages/AdminFluxo.tsx"));
+const AdminNotificacoes = lazyWithReload(() => import("./pages/AdminNotificacoes.tsx"));
+const AdminTurma = lazyWithReload(() => import("./pages/AdminTurma.tsx"));
+const AdminStudentProfile = lazyWithReload(() => import("./pages/AdminStudentProfile.tsx"));
+const Marco = lazyWithReload(() => import("./pages/Marco.tsx"));
+const Comecar = lazyWithReload(() => import("./pages/Comecar.tsx"));
+const PoliticaPrivacidade = lazyWithReload(() => import("./pages/PoliticaPrivacidade.tsx"));
+const TermosDeUso = lazyWithReload(() => import("./pages/TermosDeUso.tsx"));
+const Acompanhamento = lazyWithReload(() => import("./pages/Acompanhamento.tsx"));
+const OAuthConsent = lazyWithReload(() => import("./pages/OAuthConsent.tsx"));
+const AdminEletivaModulos = lazyWithReload(() => import("./pages/AdminEletivaModulos.tsx"));
+const AdminModuloDetalhe = lazyWithReload(() => import("./pages/AdminModuloDetalhe.tsx"));
+const AdminAvaliacaoModulos = lazyWithReload(() => import("./pages/AdminAvaliacaoModulos.tsx"));
+const AdminEntregas = lazyWithReload(() => import("./pages/AdminEntregas.tsx"));
+const AdminProjetos = lazyWithReload(() => import("./pages/AdminProjetos.tsx"));
+const AdminTurmas = lazyWithReload(() => import("./pages/AdminTurmas.tsx"));
+const AdminCertificados = lazyWithReload(() => import("./pages/AdminCertificados.tsx"));
+const AdminTurmaRelatorio = lazyWithReload(() => import("./pages/AdminTurmaRelatorio.tsx"));
+const AdminRespostas = lazyWithReload(() => import("./pages/AdminRespostas.tsx"));
+const AdminVideos = lazyWithReload(() => import("./pages/AdminVideos.tsx"));
+const AdminPulso = lazyWithReload(() => import("./pages/AdminPulso.tsx"));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -136,6 +137,9 @@ const App = () => (
               {/* documentos legais: públicos, sem auth */}
               <Route path="/privacidade" element={<PoliticaPrivacidade />} />
               <Route path="/termos" element={<TermosDeUso />} />
+              {/* link do mini-dossiê: abre sem login. o backend só devolve conteúdo
+                  quando o estudante marcou o dossiê como público (ou é o próprio dono). */}
+              <Route path="/dossie/:userId" element={<DossieAluno />} />
               {/* painel público da coordenação: senha própria, fora do auth do app */}
               <Route path="/acompanhamento" element={<Acompanhamento />} />
               <Route path="/reset-password" element={<ResetPassword />} />
@@ -291,7 +295,6 @@ const App = () => (
                 <Route path="/admin/turma/:courseId" element={<AdminTurma />} />
                 <Route path="/admin/aluno/:userId" element={<AdminStudentProfile />} />
                 <Route path="/admin/aula/:n" element={<AdminAula />} />
-                <Route path="/dossie/:userId" element={<DossieAluno />} />
                 <Route path="/admin/entregas" element={<AdminEntregas />} />
                 <Route path="/admin/projetos" element={<AdminProjetos />} />
                 <Route path="/admin/turmas" element={<AdminTurmas />} />

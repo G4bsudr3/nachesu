@@ -89,7 +89,7 @@ function useArtefatosStatus(schema: Schema) {
 export function PillMiniDossie({ pillId, schema, accent, initial, save, onComplete, isCompleted, isCompleting }: Props) {
   const { user } = useAuth();
   const artefatos = useArtefatosStatus(schema);
-  const [value, setValue] = useState<MiniDossieValue>(() => ({ publico: true, ...initial }));
+  const [value, setValue] = useState<MiniDossieValue>(() => ({ publico: false, ...initial }));
   const [copiado, setCopiado] = useState(false);
 
   const status = useAutoSaveField({
@@ -123,7 +123,7 @@ export function PillMiniDossie({ pillId, schema, accent, initial, save, onComple
   }
 
   function gerar() {
-    setValue((v) => ({ ...v, gerado_em: new Date().toISOString(), publico: true }));
+    setValue((v) => ({ ...v, gerado_em: new Date().toISOString() }));
     toast.success("mini-dossiê gerado.");
   }
 
@@ -190,6 +190,30 @@ export function PillMiniDossie({ pillId, schema, accent, initial, save, onComple
 
         {value.gerado_em && dossieUrl && (
           <>
+            <label
+              htmlFor={`dossie-publico-${pillId}`}
+              className="flex items-start gap-3 min-h-11 rounded-2xl border-2 border-perestroika-preto/15 bg-white p-3 cursor-pointer"
+            >
+              <input
+                id={`dossie-publico-${pillId}`}
+                type="checkbox"
+                checked={!!value.publico}
+                onChange={(e) => setValue((v) => ({ ...v, publico: e.target.checked }))}
+                className="mt-0.5 h-5 w-5 flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-perestroika-preto"
+                style={{ accentColor: accent }}
+              />
+              <span className="min-w-0">
+                <span className="block font-body text-sm font-semibold text-perestroika-preto">
+                  deixar meu dossiê público
+                </span>
+                <span className="block font-body text-xs text-perestroika-preto/70 leading-snug">
+                  {value.publico
+                    ? "qualquer pessoa com o link vê o conteúdo do seu dossiê."
+                    : "hoje só você vê. se marcar, qualquer pessoa com o link vai ver o conteúdo."}
+                </span>
+              </span>
+            </label>
+
             <div className="grid gap-2 sm:grid-cols-3">
               <a
                 href={dossieUrl}

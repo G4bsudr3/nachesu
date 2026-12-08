@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796722129565,
+      "tag": "0000_dossie_privado_por_padrao_e_rubricas",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796722298764,
+      "tag": "0001_dossie_corrige_coluna_ambigua",
+      "breakpoints": true
+    }
+  ]
+}
