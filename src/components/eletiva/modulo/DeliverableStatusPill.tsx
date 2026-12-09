@@ -18,8 +18,9 @@ interface Props {
  * logo abaixo no módulo. nada de toast solto que some, nada de "vá em outra
  * tela". o retorno aparece exatamente onde o estudante entregou.
  *
- * atualização em tempo real: assina mudanças em module_deliverables do
- * próprio usuário pra refletir status na hora (sem precisar refresh).
+ * atualização em tempo real: revisão e pedido de ajuste geram uma notificação
+ * pro estudante, então assinamos notifications (raro) em vez de
+ * module_deliverables, que dispara a cada autosave do rascunho.
  */
 export const DeliverableStatusPill = ({ moduleId }: Props) => {
   const { user } = useAuth();
@@ -50,14 +51,12 @@ export const DeliverableStatusPill = ({ moduleId }: Props) => {
       .on(
         "postgres_changes",
         {
-          event: "*",
+          event: "INSERT",
           schema: "public",
-          table: "module_deliverables",
+          table: "notifications",
           filter: `user_id=eq.${user.id}`,
         },
-        (payload) => {
-          const row = (payload.new ?? payload.old) as { module_id?: string } | null;
-          if (row?.module_id !== moduleId) return;
+        () => {
           queryClient.invalidateQueries({ queryKey });
           queryClient.invalidateQueries({ queryKey: ["student-feedback"] });
         },

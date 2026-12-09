@@ -22,6 +22,20 @@
       "when": 1796723758440,
       "tag": "0002_restringe_mural_e_album_por_turma",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796823445731,
+      "tag": "0003_rls_initplan_hot_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796823480772,
+      "tag": "0004_move_cleanup_jobs_to_active_hours",
+      "breakpoints": true
     }
   ]
 }

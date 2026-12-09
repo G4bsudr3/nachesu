@@ -42,7 +42,9 @@ export function useStudentFeedback(opts?: { moduleId?: string | null }) {
   const { user } = useAuth();
   const queryClient = useQueryClient();
 
-  // realtime: assina entregas do próprio usuário pra refletir feedback na hora.
+  // realtime: revisão, pedido de ajuste e mensagem do educador criam uma
+  // notificação, então ouvimos notifications. ouvir module_deliverables
+  // entregava uma mensagem a cada autosave do rascunho.
   // o nome do canal é único por montagem: duas instâncias do hook na mesma tela
   // (ex: card de feedback + badge da nav) não podem reusar o mesmo tópico, senão
   // a segunda tenta registrar callback num canal já assinado e lança exceção.
@@ -55,9 +57,9 @@ export function useStudentFeedback(opts?: { moduleId?: string | null }) {
         .on(
           "postgres_changes",
           {
-            event: "*",
+            event: "INSERT",
             schema: "public",
-            table: "module_deliverables",
+            table: "notifications",
             filter: `user_id=eq.${user.id}`,
           },
           () => {

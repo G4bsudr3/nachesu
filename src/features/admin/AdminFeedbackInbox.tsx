@@ -234,15 +234,21 @@ export const AdminFeedbackInbox = ({
 
   // realtime: refetch quando entrega muda
   useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | null = null;
     const channel = supabase
       .channel("admin-feedback-inbox")
       .on(
         "postgres_changes",
-        { event: "*", schema: "public", table: "module_deliverables" },
-        () => refetch(),
+        // rascunhos em autosave não entram na fila: o filtro corta no servidor
+        { event: "*", schema: "public", table: "module_deliverables", filter: "status=neq.rascunho" },
+        () => {
+          if (timer) clearTimeout(timer);
+          timer = setTimeout(() => refetch(), 1500);
+        },
       )
       .subscribe();
     return () => {
+      if (timer) clearTimeout(timer);
       supabase.removeChannel(channel);
     };
   }, [refetch]);

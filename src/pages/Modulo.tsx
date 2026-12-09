@@ -142,10 +142,10 @@ const Modulo = () => {
   const { data: deliverableContent } = useQuery({
     queryKey: ["module-deliverable-content", moduleRow?.id, user?.id],
     enabled: !!user && !!moduleRow && !isCompleted,
-    // o autosave grava direto sem invalidar essa query, então repolingamos a
-    // cada 6s pra liberar "concluir módulo" assim que o conteúdo ficar
-    // completo, mesmo sem o estudante clicar "feito" em cada pílula.
-    refetchInterval: 6_000,
+    // o autosave (useDeliverable) escreve o conteúdo novo direto nesse cache,
+    // então "concluir módulo" libera na hora. o refetch de 60s é só rede de
+    // segurança pra gravações que não passam pelo autosave.
+    refetchInterval: 60_000,
     refetchOnWindowFocus: true,
     queryFn: async () => {
       const { data, error } = await supabase
@@ -287,6 +287,7 @@ const Modulo = () => {
         toast.success("fechou esse. próximo te espera");
       }
       queryClient.invalidateQueries({ queryKey: ["eletiva-progress"] });
+      queryClient.invalidateQueries({ queryKey: ["module-deliverable-status"] });
       // signature moment: se acabou a última da trilha, abre a tela de marco
       setTimeout(() => { goToMarcoIfTrailFinished(); }, 250);
     },
@@ -434,6 +435,7 @@ const Modulo = () => {
           next && snapshot?.sequentialUnlock && !snapshot?.unlockedModuleIds.has(next.id);
         setBurst({ open: true, nextUnlocked: !!nextWasLocked });
         queryClient.invalidateQueries({ queryKey: ["eletiva-progress"] });
+        queryClient.invalidateQueries({ queryKey: ["module-deliverable-status"] });
         setTimeout(() => { goToMarcoIfTrailFinished(); }, 250);
       }
     },

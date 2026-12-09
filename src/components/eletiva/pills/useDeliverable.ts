@@ -78,6 +78,8 @@ export function useDeliverable(moduleId: string | undefined) {
       .single();
     if (insertError) throw insertError;
     qc.setQueryData(queryKey, created);
+    // a pílula de status sai de "vazio" pra "rascunho" sem depender de tempo real
+    qc.invalidateQueries({ queryKey: ["module-deliverable-status", moduleId] });
     return created as DeliverableRow;
   };
 
@@ -100,6 +102,9 @@ export function useDeliverable(moduleId: string | undefined) {
       qc.setQueryData<DeliverableRow | null | undefined>(queryKey, (prev) =>
         prev ? { ...prev, content: next } : prev,
       );
+      // a página do módulo lê o rascunho por essa chave pra liberar "concluir módulo".
+      // alimentar o cache aqui dispensa repolling no banco a cada poucos segundos.
+      qc.setQueryData(["module-deliverable-content", moduleId, user?.id], next);
     },
     onError: (err) => {
       console.warn("[useDeliverable] falha ao salvar rascunho", err);
